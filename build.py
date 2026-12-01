@@ -19,11 +19,14 @@ from weather import widget
 root=Path(__file__).parent.resolve()
 out=root/'dist'
 base='https://reparaciontejadosaleronorte.com'
-provs={'bizkaia':'Bizkaia','alava':'Álava','gipuzkoa':'Gipuzkoa','cantabria':'Cantabria','burgos':'Burgos','leon':'León','palencia':'Palencia','la-rioja':'La Rioja','segovia':'Segovia'}
+provs={'bizkaia':'Bizkaia','alava':'Álava','gipuzkoa':'Gipuzkoa','cantabria':'Cantabria','burgos':'Burgos','leon':'León','palencia':'Palencia','la-rioja':'La Rioja','segovia':'Segovia','asturias':'Asturias'}
 def slug(s):
     return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
 rows=json.loads((root/'data/municipios.json').read_text())
 localidades=json.loads((root/"data/localidades.json").read_text())
+asturias=json.loads((root/'data/asturias.json').read_text())
+rows.extend(asturias)
+localidades.update({r['ine']:r['nucleos'] for r in asturias})
 groups=defaultdict(list)
 for r in sorted(rows,key=lambda r:slug(r['nombre'])):
     r['nucleos']=localidades[r['ine']]
@@ -33,6 +36,8 @@ def link(url,s): return f'<a href="{escape(url,quote=True)}">{escape(s)}</a>'
 def cards(items): return '<div class="grid">'+''.join(f'<a class="card" href="{escape(p)}"><strong>{escape(t)}</strong><p>{escape(d)}</p></a>' for p,t,d in items)+'</div>'
 paths=[]
 vias_locales = json.loads((root/'data/vias-locales.json').read_text())
+
+vias_locales.update({r['ine']: {'vias': r.get('vias', [])} for r in asturias})
 
 def page(path,title,desc,body,parents=(),extra='',direcciones=None,municipio='',seo_title=None,tras_presupuesto=''):
     target=out/path.strip('/')/'index.html'
@@ -108,7 +113,7 @@ import aranda
 import comillas
 import idiazabal
 import llanes
-page(llanes.RUTA,llanes.TITULO,'Trabajo de Alero Norte en Llanes (Asturias). Cinco fotografías de la cubierta de teja curva, las ventanas de tejado y el encuentro con la cumbrera.',llanes.reportaje()+perfil('33036','Llanes','Llanes'),[('/galeria/','Trabajos')])
+
 trabajos_galeria = [
     ("Aranda de Duero · Burgos", "Estado de las tejas y vegetación entre las hileras", "aranda-de-duero/hileras", "Hileras de teja curva con restos vegetales", "/zonas/burgos/aranda-de-duero/#trabajo", "Ver 6 fotos"),
     ("Burgos", "Reparación y limpieza de tejado", "burgos/fragmentos", "Tejas partidas junto a la cumbrera", "/zonas/burgos/#trabajo", "Ver 4 fotos"),
@@ -122,7 +127,7 @@ mosaico = '<div class="mosaico-trabajos">' + ''.join(
     f'<div><p>{lugar}</p><h2>{titulo}</h2><span>{enlace}</span></div></a></article>'
     for lugar, titulo, foto, alt, url, enlace in trabajos_galeria
 ) + '</div>'
-page('/galeria/','Trabajos reales realizados por Alero Norte','Fotografías de nuestros trabajos de limpieza y reparación en distintos pueblos de nuestra zona de cobertura. Desde Bilbao atendemos Bizkaia, Álava, Gipuzkoa, Cantabria, Burgos, León, Palencia, La Rioja y Segovia.','<section><h2>Limpieza de tejado en Muskiz</h2><p>'+link('/zonas/bizkaia/muskiz/#limpieza-muskiz','Ver la fotografía del tejado con musgo')+'</p></section>'+mosaico+album())
+page('/galeria/','Trabajos reales realizados por Alero Norte','Fotografías de nuestros trabajos de limpieza y reparación en distintos pueblos de nuestra zona de cobertura. Desde Bilbao atendemos Bizkaia, Álava, Gipuzkoa, Cantabria, Burgos, León, Palencia, La Rioja, Segovia y Asturias.','<section><h2>Limpieza de tejado en Muskiz</h2><p>'+link('/zonas/bizkaia/muskiz/#limpieza-muskiz','Ver la fotografía del tejado con musgo')+'</p></section>'+mosaico+album())
 page(RUTA_LEON,TITULO_LEON,'Cuatro fotografías de un trabajo en la provincia de León: las tejas, el alero, el tramo lateral y la salida del canalón.',trabajo_leon(),[('/zonas/leon/','León')])
 page('/preparar-consulta/','Preparar una consulta','Anota dónde está el inmueble y qué ocurre cuando llueve.',form())
 def listing(items, alfabeto=False):
@@ -149,7 +154,13 @@ vecinos_muskiz = {r['path'] for r in sorted(
 )[:4]}
 foto_muskiz = '<section id="limpieza-muskiz"><h2>Limpieza de tejado en Muskiz</h2><figure><img src="/assets/obras/muskiz/musgo.webp" width="675" height="1200" style="max-width:100%;width:auto;height:auto;max-height:32rem" loading="lazy" alt="Musgo verde entre las hileras de tejas junto a una chimenea en Muskiz"><figcaption>Detalle del tejado que limpiamos en Muskiz. El musgo se concentraba en los huecos entre las tejas.</figcaption></figure></section>'
 
+sede_llanes = next(r for r in asturias if r['ine']=='33036')
+cercanos_llanes = {r['ine'] for r in sorted(asturias, key=lambda r: separacion_km(sede_llanes,r))[:6]}
+page(llanes.RUTA,llanes.TITULO,'Trabajo de Alero Norte en Llanes (Asturias). Cinco fotografías de la cubierta de teja curva, las ventanas de tejado y el encuentro con la cumbrera.',llanes.reportaje()+'<section><h2>Servicio en Llanes y concejos cercanos</h2><ul>'+''.join('<li>'+link(r['path'], r['nombre'])+'</li>' for r in sorted(asturias,key=lambda r:separacion_km(sede_llanes,r))[:6])+'</ul></section>'+link('/zonas/asturias/llanes/', 'Servicios de tejados y canalones en Llanes')+perfil('33036','Llanes','Llanes'),[('/galeria/','Trabajos')])
 def referencia_obra(r):
+    if r['ine'] in cercanos_llanes:
+        return llanes.tarjeta()
+
     if r == muskiz:
         return foto_muskiz
     if r['path'] in vecinos_muskiz:
@@ -187,6 +198,8 @@ def proximity(origin,items):
 def filt(): return '<label class="filter" hidden>Buscar municipio <input type="search" placeholder="Escribe el nombre del pueblo"></label><p id="resultados" role="status"></p><script src="/assets/filter.js" defer></script>'
 minutos_ruta = json.loads((root/'data/minutos-ruta.json').read_text())
 
+minutos_ruta.update({r['ine']:r['minutos'] for r in asturias})
+
 def duracion_ruta(r):
     if r['metodo'] == 'local':
         return 'según el barrio'
@@ -200,7 +213,7 @@ def resumen_rutas(items, nombres):
     filas=''.join('<tr><th scope="row">'+link(r['path'],r['nombre'])+'</th><td>'+str(r['km'])+' km<br><small>'+duracion_ruta(r)+'</small></td><td>'+(' · '.join('<span class="via">'+escape(v)+'</span>' for v in r['carreteras']) or ('Recorrido local' if r['metodo']=='local' else 'Consultar itinerario'))+'</td></tr>' for r in elegidos)
     return '<section class="rutas-zona"><h2>Trayectos desde Bilbao</h2><table><caption>Distancias y tiempos aproximados de ida</caption><thead><tr><th>Destino</th><th><span aria-label="Kilómetros y tiempo de ida">Km / tiempo</span></th><th>Vías principales</th></tr></thead><tbody>'+filas+'</tbody></table></section>'
 
-representantes={'48044','01059','20069','39075','09059','24089','34120','26089','40194'}
+representantes={'48044','01059','20069','39075','09059','24089','34120','26089','40194','33044'}
 for ruta,(titulo,intro,texto) in PAGINAS.items():
     page('/'+ruta+'/',titulo,intro,texto)
 page('/distancias/','Cómo se calculan las distancias','Los kilómetros publicados son una referencia por carretera desde Bilbao. El enlace de cada ficha calcula la ruta desde Alameda Doctor Areilza, 31. Las distancias entre municipios cercanos se miden en línea recta.',link('https://www.ign.es/web/ign/portal/ane-datos-geograficos','IGN, 2025 · CC BY 4.0')+'<p>Rutas OSRM con datos de '+link('https://www.openstreetmap.org/copyright','© colaboradores de OpenStreetMap, ODbL')+'</p>')
@@ -210,12 +223,9 @@ for clave,nombre in sorted({**provs, 'asturias':'Asturias'}.items()):
     letra = inicial(nombre)
     ancla = '' if letra in provs_letras else f' id="zona-{letra}"'
     provs_letras[letra] = clave
-    if clave == 'asturias':
-        cabecera = '<h2 id="asturias">Asturias</h2>'
-        municipios = [{'path':llanes.RUTA,'nombre':'Llanes · Reparación y limpieza de tejado','nucleos':['Asturias']}]
-    else:
-        cabecera = '<h2>'+link('/zonas/'+clave+'/',nombre)+'</h2>'
-        municipios = groups[clave]
+    cabecera = '<h2>'+link('/zonas/'+clave+'/',nombre)+'</h2>'
+    if clave == 'asturias': cabecera = cabecera.replace('<h2>', '<h2 id="asturias">')
+    municipios = groups[clave]
     secciones_provincia.append(f'<section{ancla}>'+cabecera+listing(municipios)+'</section>')
 page('/zonas/','Limpieza de canalones y tejados por municipio','Encuentra tu pueblo para solicitar una limpieza o una reparación de tejado. Consulta el desplazamiento desde Bilbao.','<section><h2>Desplazamientos desde Bilbao</h2><p>Salimos de '+escape(DIRECCION)+'. Organizamos las visitas por localidad. Indica el pueblo y la dirección del inmueble para confirmar el recorrido y acordar la visita.</p></section>'+resumen_rutas(rows,representantes)+indice(provs_letras, 'zona', 'Provincias por inicial')+filt()+''.join(secciones_provincia), seo_title='Limpieza de canalones y tejados por municipio · Alero Norte')
 def introduccion_municipal(r):
@@ -245,13 +255,13 @@ def introduccion_municipal(r):
 
 for k,title in provs.items():
     parent='/zonas/'+k+'/'
-    ambito = 'la provincia de '+title
+    ambito = title if k=='asturias' else 'la provincia de '+title
     destinos_provinciales = {
         'segovia': {'40194','40063','40076','40195'},
         'palencia': {'34120','34004','34080','34083'},
         'la-rioja': {'26089','26071','26036','26102'},
     }.get(k, {r["ine"] for r in sorted((r for r in groups[k] if r['km'] is not None),key=lambda r:r["km"])[::max(1,sum(r['km'] is not None for r in groups[k])//4)][:4]})
-    page(parent,'Limpieza de canalones y tejados en '+ambito,'Atendemos los '+str(len(groups[k]))+' municipios de '+title+' con desplazamiento desde Bilbao.',('<section id="trabajo" class="obra reportaje"><h2>Reparación y limpieza de un tejado en Burgos</h2><p>En este trabajo de Alero Norte, los desperfectos se aprecian especialmente bajo la cumbrera, la línea donde se unen las dos pendientes. En la vista general se pueden seguir las hileras de teja curva hasta ese remate. Al ampliar el detalle se distinguen bordes partidos y fragmentos sueltos entre las piezas.</p><div class="fotos-obra"><figure><a data-foto href="/assets/obras/burgos/remate.webp"><img loading="lazy" src="/assets/obras/burgos/remate-small.webp" alt="Encuentro del faldón con el remate de teja y mortero."></a><figcaption>Encuentro del faldón con el remate de teja y mortero.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/faldon.webp"><img loading="lazy" src="/assets/obras/burgos/faldon-small.webp" alt="Vista general del faldón, con la cumbrera al fondo."></a><figcaption>Vista general del faldón, con la cumbrera al fondo.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/hileras.webp"><img loading="lazy" src="/assets/obras/burgos/hileras-small.webp" alt="Vista lateral de las hileras y de los huecos entre piezas."></a><figcaption>Vista lateral de las hileras y de los huecos entre piezas.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/fragmentos.webp"><img loading="lazy" src="/assets/obras/burgos/fragmentos-small.webp" alt="Fragmentos de teja y mortero bajo la línea de cumbrera."></a><figcaption>Fragmentos de teja y mortero bajo la línea de cumbrera.</figcaption></figure></div></section>'+aranda.tarjeta() if k=='burgos' else comillas.tarjeta() if k=='cantabria' else idiazabal.tarjeta() if k=='gipuzkoa' else tarjeta_salvatierra() if k=='alava' else destacados() if k=='bizkaia' else '<section class="archivo-obras"><h2>Trabajo en la provincia</h2><div class="fotos-obra">'+tarjeta_leon()+'</div></section>' if k=='leon' else '')+"<h2>"+TEXTOS[k][0]+"</h2><p>"+TEXTOS[k][1]+"</p>"+'<section><h2>Impermeabilización y cubiertas de pizarra</h2><p><a href="/servicios/impermeabilizacion-de-cubiertas/">Impermeabilización de cubiertas</a> · <a href="/servicios/reparacion-de-tejados-de-pizarra/">Reparación de tejados de pizarra</a></p></section>'+resumen_rutas(groups[k],destinos_provinciales)+filt()+listing(groups[k], alfabeto=True),[('/zonas/','Zonas')], seo_title='Limpieza de canalones y tejados en '+ambito)
+    page(parent,'Limpieza de canalones y tejados en '+ambito,'Atendemos los '+str(len(groups[k]))+' municipios de '+title+' con desplazamiento desde Bilbao.',('<section id="trabajo" class="obra reportaje"><h2>Reparación y limpieza de un tejado en Burgos</h2><p>En este trabajo de Alero Norte, los desperfectos se aprecian especialmente bajo la cumbrera, la línea donde se unen las dos pendientes. En la vista general se pueden seguir las hileras de teja curva hasta ese remate. Al ampliar el detalle se distinguen bordes partidos y fragmentos sueltos entre las piezas.</p><div class="fotos-obra"><figure><a data-foto href="/assets/obras/burgos/remate.webp"><img loading="lazy" src="/assets/obras/burgos/remate-small.webp" alt="Encuentro del faldón con el remate de teja y mortero."></a><figcaption>Encuentro del faldón con el remate de teja y mortero.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/faldon.webp"><img loading="lazy" src="/assets/obras/burgos/faldon-small.webp" alt="Vista general del faldón, con la cumbrera al fondo."></a><figcaption>Vista general del faldón, con la cumbrera al fondo.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/hileras.webp"><img loading="lazy" src="/assets/obras/burgos/hileras-small.webp" alt="Vista lateral de las hileras y de los huecos entre piezas."></a><figcaption>Vista lateral de las hileras y de los huecos entre piezas.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/fragmentos.webp"><img loading="lazy" src="/assets/obras/burgos/fragmentos-small.webp" alt="Fragmentos de teja y mortero bajo la línea de cumbrera."></a><figcaption>Fragmentos de teja y mortero bajo la línea de cumbrera.</figcaption></figure></div></section>'+aranda.tarjeta() if k=='burgos' else llanes.tarjeta() if k=='asturias' else comillas.tarjeta() if k=='cantabria' else idiazabal.tarjeta() if k=='gipuzkoa' else tarjeta_salvatierra() if k=='alava' else destacados() if k=='bizkaia' else '<section class="archivo-obras"><h2>Trabajo en la provincia</h2><div class="fotos-obra">'+tarjeta_leon()+'</div></section>' if k=='leon' else '')+"<h2>"+TEXTOS[k][0]+"</h2><p>"+TEXTOS[k][1]+"</p>"+'<section><h2>Impermeabilización y cubiertas de pizarra</h2><p><a href="/servicios/impermeabilizacion-de-cubiertas/">Impermeabilización de cubiertas</a> · <a href="/servicios/reparacion-de-tejados-de-pizarra/">Reparación de tejados de pizarra</a></p></section>'+resumen_rutas(groups[k],destinos_provinciales)+filt()+listing(groups[k], alfabeto=True),[('/zonas/','Zonas')], seo_title='Limpieza de canalones y tejados en '+ambito)
     for r in groups[k]:
         n=r['nombre']; dest=str(r['lat'])+','+str(r['lon'])
         maps='https://www.google.com/maps/dir/?'+urlencode(dict(api=1,origin=ORIGEN_RUTA,destination=dest,travelmode='driving'))

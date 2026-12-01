@@ -1,5 +1,7 @@
 const municipios = require('../../data/aemet.json');
 
+for (const localidad of require('../../data/asturias.json')) municipios[localidad.ine] = localidad.aemet;
+
 async function texto(url, charset) {
   const res = await fetch(url, {signal: AbortSignal.timeout(8000)});
   if (!res.ok) throw Error('AEMET');

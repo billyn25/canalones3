@@ -17,6 +17,7 @@ def home(rows):
         "segovia": ("40194","40063","40076","40181","40195","40024","40170"),
         "palencia": ("34120","34004","34080","34047","34157"),
         "la-rioja": ("26089","26071","26036","26102","26011","26018"),
+        "asturias": ("33036","33044","33024","33004","33031","33056","33012"),
         "leon": ("24089","24115","24008","24021","24010","24014"),
     }
     por_codigo = {r["ine"]:r for r in rows}
@@ -27,9 +28,6 @@ def home(rows):
         letra = inicial(name)
         ancla = '' if letra in letras else f' id="prov-{letra}"'
         letras.add(letra)
-        if slug == "asturias":
-            bloques.append(f'<section{ancla}><h3><a href="/zonas/#asturias">Asturias</a></h3><ul><li><a href="/trabajos/reparacion-limpieza-tejado-llanes/">Llanes</a></li></ul></section>')
-            continue
         enlaces=[]
         for codigo in selecciones[slug]:
             r=por_codigo[codigo]

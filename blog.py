@@ -56,13 +56,12 @@ ARTICULOS = [
 
 
 def publicar_blog(page, groups, provincias):
-    destacados = {'bilbao','lekeitio','barakaldo','vitoria-gasteiz','agurain-salvatierra','llodio','eibar','idiazabal','deba','comillas','torrelavega','castro-urdiales','lerma','aranda-de-duero','miranda-de-ebro','leon','bonar','astorga','aguilar-de-campoo','palencia','guardo','logrono','haro','najera','segovia','cuellar','el-espinar'}
+    destacados = {'llanes','oviedo','gijon','langreo','ribadesella','bilbao','lekeitio','barakaldo','vitoria-gasteiz','agurain-salvatierra','llodio','eibar','idiazabal','deba','comillas','torrelavega','castro-urdiales','lerma','aranda-de-duero','miranda-de-ebro','leon','bonar','astorga','aguilar-de-campoo','palencia','guardo','logrono','haro','najera','segovia','cuellar','el-espinar'}
     bloques = []
     for clave, provincia in sorted(provincias.items()):
         enlaces = [f'<a href="{r["path"]}">{escape(r["nombre"])}</a>' for r in groups[clave]
                    if r['path'].rstrip('/').split('/')[-1] in destacados]
         bloques.append(f'<div><h3><a href="/zonas/{clave}/">{escape(provincia)}</a></h3>{" ".join(enlaces)}</div>')
-    bloques.append('<div><h3>Asturias</h3><a href="/trabajos/reparacion-limpieza-tejado-llanes/">Llanes · Ver trabajo</a></div>')
     pueblos = '<nav class="pueblos-blog" aria-label="Accesos por localidad"><h2>Encuentra tu pueblo</h2><div class="grupos-pueblos">'+''.join(bloques)+'</div><p><a href="/zonas/">Buscar otro municipio</a></p></nav>'
     base = '/blog/'
     estilo = '<link rel="stylesheet" href="/assets/blog.css">'

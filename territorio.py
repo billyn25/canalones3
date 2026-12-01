@@ -6,6 +6,7 @@ from pathlib import Path
 # Población y superficie del repertorio municipal IGN revisado el 20/10/2025.
 PERFILES = json.loads((Path(__file__).parent / 'data/perfil-municipal.json').read_text())
 
+PERFILES.update({r['ine']:r['perfil'] for r in json.loads((Path(__file__).parent/'data/asturias.json').read_text())})
 def inicial(nombre):
     return unicodedata.normalize('NFD', nombre)[0].upper()
 

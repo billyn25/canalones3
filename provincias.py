@@ -10,3 +10,5 @@ TEXTOS = {
     'burgos': ('Identificar la localidad dentro del término municipal', 'Una dirección en el Valle de Mena puede corresponder a Villasana de Mena o a otro núcleo del valle. Indica la localidad exacta, la entrada disponible y si el agua aparece en la vivienda principal o en un anexo con una cubierta independiente.'),
     'leon': ('Preparar un desplazamiento de largo recorrido', 'Para una visita a Boñar, a León capital o a una pedanía, reúne los avisos del mismo edificio y acuerda quién puede abrir el portal o el patio. Si la gotera solo aparece con ciertas lluvias, una foto tomada desde el interior ayuda a situar la zona cuando ya está seca.'),
 }
+
+TEXTOS['asturias'] = ('Localiza la vivienda por concejo y núcleo', 'En un aviso para una casa de aldea, indica el concejo, el núcleo y por dónde se llega al alero. Para un edificio con patio interior, señala desde qué portal se accede y si el agua cae a la calle o al patio.')
