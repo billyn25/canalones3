@@ -12,7 +12,12 @@
     'junto-bajante': ['Limpieza de canalones', 'El canalón rebosa junto a la bajante.'],
     fachada: ['Limpieza de canalones', 'El canalón rebosa a lo largo de la fachada.'],
     hojas: ['Limpieza de tejado', 'Hay hojas acumuladas en el tejado.'],
-    tramo: ['Limpieza de canalones', 'Quiero presupuesto para limpiar un tramo del canalón.']
+    tramo: ['Limpieza de canalones', 'Quiero presupuesto para limpiar un tramo del canalón.'],
+    'humedad-techo': ['Gotera o filtración', 'He observado una mancha en el techo.'],
+    'humedad-ventana': ['Gotera o filtración', 'Hay humedad alrededor de una ventana de tejado.'],
+    'humedad-chimenea': ['Gotera o filtración', 'Hay una mancha junto a la chimenea o pared.'],
+    'humedad-fachada': ['Reparación de canalón o bajante', 'Hay chorreo o pintura levantada en la fachada.'],
+    'humedad-canalon': ['Reparación de canalón o bajante', 'El agua rebosa o gotea por el canalón.']
   };
   const clave = new URLSearchParams(location.hash.slice(1)).get('sintoma');
   if (Object.hasOwn(sintomas, clave)) {

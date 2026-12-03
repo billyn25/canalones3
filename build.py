@@ -6,7 +6,7 @@ from collections import defaultdict
 from xml.etree import ElementTree as ET
 from provincias import TEXTOS
 from obras import trabajo_salvatierra, tarjeta_salvatierra, recorrido, album, CASOS, destacados, galeria, RUTA_LEON, TITULO_LEON, trabajo_leon, tarjeta_leon
-from territorio import perfil, indice, inicial
+from territorio import perfil, indice, inicial, orientacion_local, orientacion_provincial
 from design import home
 from blog import publicar_blog
 from editorial import SERVICIOS, GUIAS
@@ -15,6 +15,7 @@ from estructura import pie, proceso
 from contacto import TELEFONO, TELEFONO_VISIBLE
 from consulta import form, presupuesto
 from weather import widget
+from orientador import orientador, registro, enlace_orientador, enlace_registro
 
 root=Path(__file__).parent.resolve()
 out=root/'dist'
@@ -91,9 +92,9 @@ Acceso al patio o cuarto de cubierta:
 Horario de contacto: </textarea><button class="button" type="submit">Revisar el parte en WhatsApp</button></form></section>
 <section><h2>Qué dejar por escrito para la junta</h2><p>Si hay tres portales y el problema aparece en el central, pide que la oferta identifique qué canalones abarca, si incluye la comprobación de sus bajantes y dónde se retirarán los restos. Así la junta puede decidir entre atender la incidencia puntual o encargar el mantenimiento del conjunto.</p>
 <p><a href="/guias/comparar-presupuestos-comunidad/">Comparar dos presupuestos de cubierta</a> · <a href="/galeria/">Ver fotografías de trabajos realizados</a></p></section>'''.replace('PHONE', TELEFONO)
-page(ruta_comunidades,titulo_comunidades,'Atendemos a presidentes de comunidades y administradores de fincas con desplazamiento desde Bilbao. Describe el aviso y prepara la visita al edificio.',parte_comunidad)
+page(ruta_comunidades,titulo_comunidades,'Atendemos a presidentes de comunidades y administradores de fincas con desplazamiento desde Bilbao. Describe el aviso y prepara la visita al edificio.',parte_comunidad+enlace_registro())
 
-page('/','Limpieza de canalones y tejados y reparación de cubiertas desde Bilbao','Limpieza de canalones y tejados, reparación de goteras y bajantes. Consulta los servicios, el desplazamiento desde Bilbao y la previsión de tu municipio.',(home(rows)+proceso()).replace('<section class="coverage-band"', recorrido()+portada_comunidades+'<section class="coverage-band"'),extra='<link rel="stylesheet" href="/assets/portada-trabajos.css">', seo_title='Limpieza y reparación de tejados y canalones · Alero Norte')
+page('/','Limpieza de canalones y tejados y reparación de cubiertas desde Bilbao','Limpieza de canalones y tejados, reparación de goteras y bajantes. Consulta los servicios, el desplazamiento desde Bilbao y la previsión de tu municipio.',(home(rows)+proceso()).replace('<section class="coverage-band"', recorrido()+enlace_orientador()+portada_comunidades+('<section class="wrap home-section"><h2>Cuida la cubierta durante el invierno</h2>'+cards([('/blog/goteras-con-lluvia-y-viento/','Goteras con viento','Si el agua solo entra durante determinados temporales.'),('/blog/heladas-y-deshielo-en-el-tejado/','Heladas y deshielo','Qué observar después de una noche fría.'),('/blog/condensacion-o-filtracion-en-el-techo/','¿Condensación o gotera?','Cómo distinguir señales sin salir al tejado.')])+'</section>')+'<section class="coverage-band"'),extra='<link rel="stylesheet" href="/assets/portada-trabajos.css">', seo_title='Limpieza y reparación de tejados y canalones · Alero Norte')
 ejemplos = {
     'limpieza-de-canalones': ('¿Qué tramo del canalón hay que limpiar?', 'En el trabajo de Lekeitio se ve cómo el canalón sigue el borde del tejado. Si el agua rebosa, indicar en qué fachada ocurre y si pasa cerca de la bajante ayuda a situar el tramo de la visita.', '/zonas/bizkaia/lekeitio/#trabajo', 'Ver la retirada de hojas en Lekeitio'),
     'limpieza-de-tejados': ('Dónde se acumulaban los helechos en Salvatierra', 'En esta cubierta la vegetación crecía al pie del muro. La vista general y el vídeo permiten localizar esa franja respecto a la chimenea antes de mirar el detalle entre las tejas.', '/zonas/alava/agurain-salvatierra/#trabajo', 'Ver las fotos y el vídeo de Salvatierra'),
@@ -102,13 +103,19 @@ ejemplos = {
 }
 for group,title,desc,data in [('servicios','Servicios de canalones y tejados','Elige la intervención según lo que ocurre en tu cubierta.',SERVICIOS),('guias','Guías para viviendas y comunidades','Orientación para describir una incidencia, organizar el mantenimiento y comparar el alcance de una reparación.',GUIAS)]:
     path='/'+group+'/'
-    page(path,title,desc,cards((path+k+'/',v['title'],v['intro']) for k,v in data.items())+(portada_comunidades if group=='servicios' else ''))
+    page(path,title,desc,cards((path+k+'/',v['title'],v['intro']) for k,v in data.items())+(portada_comunidades if group=='servicios' else '<section><h2>Herramientas prácticas</h2>'+cards([('/guias/orientador-de-goteras/','Orientador de goteras','Identifica la incidencia por el lugar donde aparece.'),('/guias/registro-de-mantenimiento/','Registro de mantenimiento','Ficha para imprimir o descargar para comunidades.'),('/blog/goteras-con-lluvia-y-viento/','Goteras con lluvia y viento','Qué observar cuando la filtración depende de las rachas.'),('/blog/heladas-y-deshielo-en-el-tejado/','Heladas y deshielo','Señales después de una noche de frío.'),('/blog/condensacion-o-filtracion-en-el-techo/','Condensación o filtración','Distingue patrones de humedad antes de pedir una revisión.')])+'</section>'))
     for k,v in data.items():
         body = v['body']
         if group == 'servicios' and k in ejemplos:
             pregunta, texto, destino, etiqueta = ejemplos[k]
             body += '<section><h2>'+escape(pregunta)+'</h2><p>'+escape(texto)+'</p><p>'+link(destino, etiqueta)+'</p></section>'
+        if group == 'servicios' and k == 'reparacion-de-goteras':
+            body += '<section><h2>¿Todavía no sabes por dónde entra el agua?</h2><p>'+link('/guias/orientador-de-goteras/','Consultar el orientador de manchas y filtraciones')+'</p></section>'
+        if group == 'servicios' and k == 'mantenimiento-de-tejados-para-comunidades':
+            body += enlace_registro()
         page(path+k+'/',v['title'],v['intro'],body+'<p>'+link('/preparar-consulta/','Preparar los datos para una consulta')+'</p>',[(path,title)])
+page('/guias/orientador-de-goteras/','Orientador de goteras y humedades','Elige dónde aparece el agua y descubre qué observaciones pueden ayudar a localizar su origen.',orientador(),[('/guias/','Guías')])
+page('/guias/registro-de-mantenimiento/','Ficha de mantenimiento de tejados y canalones','Registro imprimible de intervenciones, incidencias y revisiones para comunidades y administradores.',registro(),[('/guias/','Guías')])
 import aranda
 import comillas
 import idiazabal
@@ -128,7 +135,7 @@ mosaico = '<div class="mosaico-trabajos">' + ''.join(
     for lugar, titulo, foto, alt, url, enlace in trabajos_galeria
 ) + '</div>'
 page('/galeria/','Trabajos reales realizados por Alero Norte','Fotografías de nuestros trabajos de limpieza y reparación en distintos pueblos de nuestra zona de cobertura. Desde Bilbao atendemos Bizkaia, Álava, Gipuzkoa, Cantabria, Burgos, León, Palencia, La Rioja, Segovia y Asturias.','<section><h2>Limpieza de tejado en Muskiz</h2><p>'+link('/zonas/bizkaia/muskiz/#limpieza-muskiz','Ver la fotografía del tejado con musgo')+'</p></section>'+mosaico+album())
-page(RUTA_LEON,TITULO_LEON,'Cuatro fotografías de un trabajo en la provincia de León: las tejas, el alero, el tramo lateral y la salida del canalón.',trabajo_leon(),[('/zonas/leon/','León')])
+page(RUTA_LEON,TITULO_LEON,'Cuatro fotografías de un trabajo en la provincia de León: las tejas, el alero, el tramo lateral y la salida del canalón.',trabajo_leon()+'<section><h2>Cómo comparar el estado antes y después de una revisión</h2><p>En una cubierta como esta, conserva una imagen general y otra de cada unión visible entre canalón, alero y salida. Tras la intervención, pide que se documente el mismo punto. Las fotografías del recorrido del agua ayudan a comparar lo que se ha revisado, pero la comprobación de la evacuación se realiza en el inmueble.</p><p><a href="/guias/registro-de-mantenimiento/">Guardar el alcance de la intervención en la ficha de mantenimiento</a></p></section>',[('/zonas/leon/','León')])
 page('/preparar-consulta/','Preparar una consulta','Anota dónde está el inmueble y qué ocurre cuando llueve.',form())
 def listing(items, alfabeto=False):
     if alfabeto:
@@ -261,7 +268,7 @@ for k,title in provs.items():
         'palencia': {'34120','34004','34080','34083'},
         'la-rioja': {'26089','26071','26036','26102'},
     }.get(k, {r["ine"] for r in sorted((r for r in groups[k] if r['km'] is not None),key=lambda r:r["km"])[::max(1,sum(r['km'] is not None for r in groups[k])//4)][:4]})
-    page(parent,'Limpieza de canalones y tejados en '+ambito,'Atendemos los '+str(len(groups[k]))+' municipios de '+title+' con desplazamiento desde Bilbao.',('<section id="trabajo" class="obra reportaje"><h2>Reparación y limpieza de un tejado en Burgos</h2><p>En este trabajo de Alero Norte, los desperfectos se aprecian especialmente bajo la cumbrera, la línea donde se unen las dos pendientes. En la vista general se pueden seguir las hileras de teja curva hasta ese remate. Al ampliar el detalle se distinguen bordes partidos y fragmentos sueltos entre las piezas.</p><div class="fotos-obra"><figure><a data-foto href="/assets/obras/burgos/remate.webp"><img loading="lazy" src="/assets/obras/burgos/remate-small.webp" alt="Encuentro del faldón con el remate de teja y mortero."></a><figcaption>Encuentro del faldón con el remate de teja y mortero.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/faldon.webp"><img loading="lazy" src="/assets/obras/burgos/faldon-small.webp" alt="Vista general del faldón, con la cumbrera al fondo."></a><figcaption>Vista general del faldón, con la cumbrera al fondo.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/hileras.webp"><img loading="lazy" src="/assets/obras/burgos/hileras-small.webp" alt="Vista lateral de las hileras y de los huecos entre piezas."></a><figcaption>Vista lateral de las hileras y de los huecos entre piezas.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/fragmentos.webp"><img loading="lazy" src="/assets/obras/burgos/fragmentos-small.webp" alt="Fragmentos de teja y mortero bajo la línea de cumbrera."></a><figcaption>Fragmentos de teja y mortero bajo la línea de cumbrera.</figcaption></figure></div></section>'+aranda.tarjeta() if k=='burgos' else llanes.tarjeta() if k=='asturias' else comillas.tarjeta() if k=='cantabria' else idiazabal.tarjeta() if k=='gipuzkoa' else tarjeta_salvatierra() if k=='alava' else destacados() if k=='bizkaia' else '<section class="archivo-obras"><h2>Trabajo en la provincia</h2><div class="fotos-obra">'+tarjeta_leon()+'</div></section>' if k=='leon' else '')+"<h2>"+TEXTOS[k][0]+"</h2><p>"+TEXTOS[k][1]+"</p>"+'<section><h2>Impermeabilización y cubiertas de pizarra</h2><p><a href="/servicios/impermeabilizacion-de-cubiertas/">Impermeabilización de cubiertas</a> · <a href="/servicios/reparacion-de-tejados-de-pizarra/">Reparación de tejados de pizarra</a></p></section>'+resumen_rutas(groups[k],destinos_provinciales)+filt()+listing(groups[k], alfabeto=True),[('/zonas/','Zonas')], seo_title='Limpieza de canalones y tejados en '+ambito)
+    page(parent,'Limpieza de canalones y tejados en '+ambito,'Atendemos los '+str(len(groups[k]))+' municipios de '+title+' con desplazamiento desde Bilbao.',('<section id="trabajo" class="obra reportaje"><h2>Reparación y limpieza de un tejado en Burgos</h2><p>En este trabajo de Alero Norte, los desperfectos se aprecian especialmente bajo la cumbrera, la línea donde se unen las dos pendientes. En la vista general se pueden seguir las hileras de teja curva hasta ese remate. Al ampliar el detalle se distinguen bordes partidos y fragmentos sueltos entre las piezas.</p><div class="fotos-obra"><figure><a data-foto href="/assets/obras/burgos/remate.webp"><img loading="lazy" src="/assets/obras/burgos/remate-small.webp" alt="Encuentro del faldón con el remate de teja y mortero."></a><figcaption>Encuentro del faldón con el remate de teja y mortero.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/faldon.webp"><img loading="lazy" src="/assets/obras/burgos/faldon-small.webp" alt="Vista general del faldón, con la cumbrera al fondo."></a><figcaption>Vista general del faldón, con la cumbrera al fondo.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/hileras.webp"><img loading="lazy" src="/assets/obras/burgos/hileras-small.webp" alt="Vista lateral de las hileras y de los huecos entre piezas."></a><figcaption>Vista lateral de las hileras y de los huecos entre piezas.</figcaption></figure><figure><a data-foto href="/assets/obras/burgos/fragmentos.webp"><img loading="lazy" src="/assets/obras/burgos/fragmentos-small.webp" alt="Fragmentos de teja y mortero bajo la línea de cumbrera."></a><figcaption>Fragmentos de teja y mortero bajo la línea de cumbrera.</figcaption></figure></div></section>'+aranda.tarjeta() if k=='burgos' else llanes.tarjeta() if k=='asturias' else comillas.tarjeta() if k=='cantabria' else idiazabal.tarjeta() if k=='gipuzkoa' else tarjeta_salvatierra() if k=='alava' else destacados() if k=='bizkaia' else '<section class="archivo-obras"><h2>Trabajo en la provincia</h2><div class="fotos-obra">'+tarjeta_leon()+'</div></section>' if k=='leon' else '')+"<h2>"+TEXTOS[k][0]+"</h2><p>"+TEXTOS[k][1]+"</p>"+orientacion_provincial(k)+'<section><h2>Impermeabilización y cubiertas de pizarra</h2><p><a href="/servicios/impermeabilizacion-de-cubiertas/">Impermeabilización de cubiertas</a> · <a href="/servicios/reparacion-de-tejados-de-pizarra/">Reparación de tejados de pizarra</a></p></section>'+resumen_rutas(groups[k],destinos_provinciales)+filt()+listing(groups[k], alfabeto=True),[('/zonas/','Zonas')], seo_title='Limpieza de canalones y tejados en '+ambito)
     for r in groups[k]:
         n=r['nombre']; dest=str(r['lat'])+','+str(r['lon'])
         maps='https://www.google.com/maps/dir/?'+urlencode(dict(api=1,origin=ORIGEN_RUTA,destination=dest,travelmode='driving'))
@@ -295,7 +302,7 @@ for k,title in provs.items():
             accion = '<p>'+link(consulta_gotera, 'Pedir visita por una gotera')+'</p>' if url == '/servicios/reparacion-de-goteras/' else ''
             bloques.append('<section><h2>'+escape(encabezado)+'</h2>'+detalles_servicio.get(url, '')+'<p>'+link(url, etiqueta)+'</p>'+accion+'</section>')
         servicios_locales = '<div class="servicios-locales">'+''.join(bloques)+'</div>'
-        body=referencia_obra(r)+servicios_locales+perfil(r["ine"],n,r.get("cabecera") or n)+desplazamiento+widget(r)+'<h2>Municipios próximos</h2>'+proximity(r,rows)
+        body=referencia_obra(r)+orientacion_local(r)+servicios_locales+perfil(r["ine"],n,r.get("cabecera") or n)+desplazamiento+widget(r)+'<h2>Municipios próximos</h2>'+proximity(r,rows)
         if k=='bizkaia' and slug(n) in CASOS:
             body='<div id="trabajo">'+galeria(slug(n))+'</div>'+body
             notas = {

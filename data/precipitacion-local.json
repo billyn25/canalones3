@@ -1,0 +1,1946 @@
+{
+  "01001": {
+    "estacion": "Gauna (La Ilarra)",
+    "indicativo": "9082T",
+    "km": 1.9,
+    "mes": 11,
+    "mm": 101,
+    "anual": 841
+  },
+  "01002": {
+    "estacion": "Amurrio (Instituto)",
+    "indicativo": "1060",
+    "km": 0.4,
+    "mes": 11,
+    "mm": 122,
+    "anual": 1019
+  },
+  "01004": {
+    "estacion": "Arceniega",
+    "indicativo": "1079E",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 129,
+    "anual": 1026
+  },
+  "01008": {
+    "estacion": "Escalmendi",
+    "indicativo": "9084U",
+    "km": 1.0,
+    "mes": 11,
+    "mm": 90,
+    "anual": 769
+  },
+  "01016": {
+    "estacion": "Bernedo",
+    "indicativo": "9176",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 93,
+    "anual": 777
+  },
+  "01017": {
+    "estacion": "Santa Cruz Campezo  D F A",
+    "indicativo": "9178C",
+    "km": 0.6,
+    "mes": 11,
+    "mm": 95,
+    "anual": 763
+  },
+  "01018": {
+    "estacion": "Murua (Amvisa)",
+    "indicativo": "9089C",
+    "km": 2.3,
+    "mes": 11,
+    "mm": 144,
+    "anual": 1033
+  },
+  "01020": {
+    "estacion": "Sendadiano",
+    "indicativo": "9072I",
+    "km": 2.9,
+    "mes": 11,
+    "mm": 121,
+    "anual": 1020
+  },
+  "01022": {
+    "estacion": "Elciego",
+    "indicativo": "9145E",
+    "km": 0.3,
+    "mes": 11,
+    "mm": 50,
+    "anual": 462
+  },
+  "01030": {
+    "estacion": "Lagran (Villaverde)",
+    "indicativo": "9175",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 100,
+    "anual": 826
+  },
+  "01031": {
+    "estacion": "Laguardia",
+    "indicativo": "9146I",
+    "km": 0.3,
+    "mes": 11,
+    "mm": 70,
+    "anual": 567
+  },
+  "01049": {
+    "estacion": "Salinas De Añana (Monasterio)",
+    "indicativo": "9064A",
+    "km": 0.5,
+    "mes": 11,
+    "mm": 68,
+    "anual": 628
+  },
+  "01051": {
+    "estacion": "Salvatierra Col Claret",
+    "indicativo": "9074A",
+    "km": 0.5,
+    "mes": 11,
+    "mm": 100,
+    "anual": 816
+  },
+  "01055": {
+    "estacion": "Villanueva De Valdegovia",
+    "indicativo": "9062V",
+    "km": 0.4,
+    "mes": 11,
+    "mm": 87,
+    "anual": 739
+  },
+  "01058": {
+    "estacion": "Albina (Embalse)",
+    "indicativo": "9078",
+    "km": 2.0,
+    "mes": 11,
+    "mm": 140,
+    "anual": 1078
+  },
+  "01059": {
+    "estacion": "Arcaute",
+    "indicativo": "9086",
+    "km": 4.0,
+    "mes": 11,
+    "mm": 86,
+    "anual": 752
+  },
+  "01062": {
+    "estacion": "Zambrana",
+    "indicativo": "9103X",
+    "km": 0.2,
+    "mes": 4,
+    "mm": 58,
+    "anual": 535
+  },
+  "09014": {
+    "estacion": "Dobro  Los Altos  Iberd",
+    "indicativo": "9028O",
+    "km": 0.3,
+    "mes": 11,
+    "mm": 91,
+    "anual": 719
+  },
+  "09017": {
+    "estacion": "Quintanamanvirgo",
+    "indicativo": "2146",
+    "km": 2.3,
+    "mes": 10,
+    "mm": 55,
+    "anual": 432
+  },
+  "09029": {
+    "estacion": "Atapuerca",
+    "indicativo": "2329",
+    "km": 0.1,
+    "mes": 4,
+    "mm": 75,
+    "anual": 624
+  },
+  "09056": {
+    "estacion": "Briviesca",
+    "indicativo": "9030U",
+    "km": 2.0,
+    "mes": 4,
+    "mm": 70,
+    "anual": 627
+  },
+  "09067": {
+    "estacion": "Canicosa De La Sierra",
+    "indicativo": "2296",
+    "km": 0.1,
+    "mes": 12,
+    "mm": 112,
+    "anual": 792
+  },
+  "09074": {
+    "estacion": "Burgos/Villafría",
+    "indicativo": "2331",
+    "km": 2.8,
+    "mes": 12,
+    "mm": 63,
+    "anual": 546
+  },
+  "09085": {
+    "estacion": "Castrillo De La Vega",
+    "indicativo": "2117E",
+    "km": 0.3,
+    "mes": 5,
+    "mm": 50,
+    "anual": 388
+  },
+  "09091": {
+    "estacion": "Castrogeriz",
+    "indicativo": "2290",
+    "km": 0.1,
+    "mes": 4,
+    "mm": 52,
+    "anual": 438
+  },
+  "09109": {
+    "estacion": "Arrieta",
+    "indicativo": "9097O",
+    "km": 4.0,
+    "mes": 11,
+    "mm": 98,
+    "anual": 801
+  },
+  "09113": {
+    "estacion": "Covarrubias Monte Los Valles",
+    "indicativo": "2306",
+    "km": 2.1,
+    "mes": 12,
+    "mm": 76,
+    "anual": 598
+  },
+  "09115": {
+    "estacion": "Cubo De Bureba Iberd",
+    "indicativo": "9067U",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 52,
+    "anual": 479
+  },
+  "09163": {
+    "estacion": "Hontoria Del Pinar",
+    "indicativo": "2079",
+    "km": 0.2,
+    "mes": 12,
+    "mm": 94,
+    "anual": 725
+  },
+  "09164": {
+    "estacion": "Hontoria De Valdearados (Quin-Tanilla De Recuerda)",
+    "indicativo": "2114",
+    "km": 2.7,
+    "mes": 10,
+    "mm": 60,
+    "anual": 499
+  },
+  "09175": {
+    "estacion": "Humada",
+    "indicativo": "2284",
+    "km": 0.3,
+    "mes": 12,
+    "mm": 101,
+    "anual": 796
+  },
+  "09197": {
+    "estacion": "Madrigalejo Del Monte",
+    "indicativo": "2309",
+    "km": 0.1,
+    "mes": 10,
+    "mm": 58,
+    "anual": 501
+  },
+  "09209": {
+    "estacion": "Miñon",
+    "indicativo": "9044",
+    "km": 2.3,
+    "mes": 11,
+    "mm": 82,
+    "anual": 697
+  },
+  "09211": {
+    "estacion": "Melgar De Fernamental (Vivero)",
+    "indicativo": "2269U",
+    "km": 2.8,
+    "mes": 12,
+    "mm": 69,
+    "anual": 526
+  },
+  "09218": {
+    "estacion": "Milagros",
+    "indicativo": "2142E",
+    "km": 0.6,
+    "mes": 5,
+    "mm": 58,
+    "anual": 435
+  },
+  "09219": {
+    "estacion": "Miranda De Ebro",
+    "indicativo": "9069",
+    "km": 0.5,
+    "mes": 11,
+    "mm": 56,
+    "anual": 503
+  },
+  "09223": {
+    "estacion": "Monasterio De La Sierra",
+    "indicativo": "2299E",
+    "km": 0.1,
+    "mes": 12,
+    "mm": 101,
+    "anual": 795
+  },
+  "09227": {
+    "estacion": "Montorio",
+    "indicativo": "2340",
+    "km": 0.3,
+    "mes": 12,
+    "mm": 105,
+    "anual": 844
+  },
+  "09261": {
+    "estacion": "Peñaranda De Duero",
+    "indicativo": "2112",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 66,
+    "anual": 520
+  },
+  "09274": {
+    "estacion": "Pradoluengo",
+    "indicativo": "9105",
+    "km": 0.3,
+    "mes": 5,
+    "mm": 89,
+    "anual": 750
+  },
+  "09306": {
+    "estacion": "Rebolledo De La Torre",
+    "indicativo": "2255",
+    "km": 0.2,
+    "mes": 12,
+    "mm": 76,
+    "anual": 640
+  },
+  "09309": {
+    "estacion": "Regumiel De La Sierra",
+    "indicativo": "2295",
+    "km": 0.1,
+    "mes": 12,
+    "mm": 115,
+    "anual": 840
+  },
+  "09311": {
+    "estacion": "Retuerta",
+    "indicativo": "2305",
+    "km": 0.3,
+    "mes": 12,
+    "mm": 72,
+    "anual": 593
+  },
+  "09321": {
+    "estacion": "Roa De Duero (Nia)",
+    "indicativo": "2147B",
+    "km": 0.8,
+    "mes": 5,
+    "mm": 54,
+    "anual": 413
+  },
+  "09330": {
+    "estacion": "Salas De Los Infantes",
+    "indicativo": "2300",
+    "km": 0.3,
+    "mes": 12,
+    "mm": 76,
+    "anual": 569
+  },
+  "09347": {
+    "estacion": "Santa Gadea Del Cid  Iberd",
+    "indicativo": "9065M",
+    "km": 0.2,
+    "mes": 11,
+    "mm": 68,
+    "anual": 594
+  },
+  "09358": {
+    "estacion": "Santo Domingo De Silos",
+    "indicativo": "2304",
+    "km": 0.2,
+    "mes": 12,
+    "mm": 81,
+    "anual": 644
+  },
+  "09380": {
+    "estacion": "Pinillos De Esgueva",
+    "indicativo": "2411",
+    "km": 1.0,
+    "mes": 5,
+    "mm": 66,
+    "anual": 501
+  },
+  "09386": {
+    "estacion": "Torrecilla Del Monte",
+    "indicativo": "2310",
+    "km": 0.0,
+    "mes": 12,
+    "mm": 63,
+    "anual": 508
+  },
+  "09396": {
+    "estacion": "Tubilla Del Lago",
+    "indicativo": "2118",
+    "km": 0.2,
+    "mes": 10,
+    "mm": 59,
+    "anual": 492
+  },
+  "09412": {
+    "estacion": "Quintana Martin Galindez (Cen-Tral Iberduero)",
+    "indicativo": "9059O",
+    "km": 1.0,
+    "mes": 11,
+    "mm": 71,
+    "anual": 638
+  },
+  "09415": {
+    "estacion": "Quintanas De Valdelucio",
+    "indicativo": "2250",
+    "km": 0.2,
+    "mes": 12,
+    "mm": 87,
+    "anual": 698
+  },
+  "09443": {
+    "estacion": "Villamayor De Los Montes",
+    "indicativo": "2311",
+    "km": 0.2,
+    "mes": 12,
+    "mm": 59,
+    "anual": 500
+  },
+  "09449": {
+    "estacion": "Palacios De Benaver",
+    "indicativo": "2348O",
+    "km": 3.3,
+    "mes": 12,
+    "mm": 58,
+    "anual": 484
+  },
+  "09463": {
+    "estacion": "Villasur De Herreros (Presa De Usquiza)",
+    "indicativo": "2320E",
+    "km": 3.7,
+    "mes": 12,
+    "mm": 93,
+    "anual": 774
+  },
+  "09903": {
+    "estacion": "Villarcayo",
+    "indicativo": "9041",
+    "km": 0.2,
+    "mes": 11,
+    "mm": 83,
+    "anual": 694
+  },
+  "20013": {
+    "estacion": "Aretxabaleta-Urkulu",
+    "indicativo": "1048",
+    "km": 3.0,
+    "mes": 11,
+    "mm": 144,
+    "anual": 1203
+  },
+  "20017": {
+    "estacion": "Azcoitia",
+    "indicativo": "1037O",
+    "km": 1.7,
+    "mes": 11,
+    "mm": 176,
+    "anual": 1460
+  },
+  "20031": {
+    "estacion": "Elduayen",
+    "indicativo": "1031",
+    "km": 0.2,
+    "mes": 11,
+    "mm": 212,
+    "anual": 1851
+  },
+  "20032": {
+    "estacion": "Elgoibar-Santa Clara",
+    "indicativo": "1050L",
+    "km": 0.3,
+    "mes": 11,
+    "mm": 181,
+    "anual": 1478
+  },
+  "20036": {
+    "estacion": "Hondarribia-Malkarroa",
+    "indicativo": "1014",
+    "km": 0.6,
+    "mes": 11,
+    "mm": 188,
+    "anual": 1649
+  },
+  "20051": {
+    "estacion": "Legazpia",
+    "indicativo": "1037",
+    "km": 1.0,
+    "mes": 11,
+    "mm": 179,
+    "anual": 1414
+  },
+  "20064": {
+    "estacion": "San Sebastian (Ategorrieta)",
+    "indicativo": "1024",
+    "km": 2.7,
+    "mes": 11,
+    "mm": 209,
+    "anual": 1787
+  },
+  "20072": {
+    "estacion": "Urnieta (Vivero)",
+    "indicativo": "1033U",
+    "km": 1.7,
+    "mes": 11,
+    "mm": 189,
+    "anual": 1628
+  },
+  "20074": {
+    "estacion": "Bergara (Albitxu)",
+    "indicativo": "1049",
+    "km": 1.9,
+    "mes": 11,
+    "mm": 187,
+    "anual": 1505
+  },
+  "20076": {
+    "estacion": "Ordizia-Central Aguas",
+    "indicativo": "1026A",
+    "km": 0.7,
+    "mes": 11,
+    "mm": 146,
+    "anual": 1199
+  },
+  "20081": {
+    "estacion": "Zumaya-Carmelitas",
+    "indicativo": "1041",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 152,
+    "anual": 1221
+  },
+  "24001": {
+    "estacion": "Acebedo",
+    "indicativo": "2620E",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 184,
+    "anual": 1385
+  },
+  "24012": {
+    "estacion": "Mora De Luna",
+    "indicativo": "2705",
+    "km": 3.0,
+    "mes": 12,
+    "mm": 113,
+    "anual": 831
+  },
+  "24014": {
+    "estacion": "Bembibre",
+    "indicativo": "1556",
+    "km": 0.4,
+    "mes": 12,
+    "mm": 106,
+    "anual": 739
+  },
+  "24016": {
+    "estacion": "Pombriego",
+    "indicativo": "1576K",
+    "km": 3.2,
+    "mes": 12,
+    "mm": 102,
+    "anual": 707
+  },
+  "24020": {
+    "estacion": "Boca De Huergano",
+    "indicativo": "2623",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 155,
+    "anual": 1242
+  },
+  "24021": {
+    "estacion": "Boñar",
+    "indicativo": "2636",
+    "km": 0.4,
+    "mes": 12,
+    "mm": 125,
+    "anual": 920
+  },
+  "24025": {
+    "estacion": "Lario-Buron",
+    "indicativo": "2621",
+    "km": 3.8,
+    "mes": 11,
+    "mm": 202,
+    "anual": 1469
+  },
+  "24026": {
+    "estacion": "Bustillo Del Paramo",
+    "indicativo": "2742O",
+    "km": 0.0,
+    "mes": 12,
+    "mm": 54,
+    "anual": 443
+  },
+  "24029": {
+    "estacion": "Cabrillanes (M.N.)",
+    "indicativo": "2685A",
+    "km": 0.3,
+    "mes": 12,
+    "mm": 127,
+    "anual": 947
+  },
+  "24037": {
+    "estacion": "Carmenes",
+    "indicativo": "2655",
+    "km": 0.4,
+    "mes": 11,
+    "mm": 166,
+    "anual": 1228
+  },
+  "24039": {
+    "estacion": "Carrizo De La Ribera",
+    "indicativo": "2717",
+    "km": 0.1,
+    "mes": 12,
+    "mm": 72,
+    "anual": 549
+  },
+  "24041": {
+    "estacion": "Carucedo",
+    "indicativo": "1574R",
+    "km": 0.6,
+    "mes": 12,
+    "mm": 100,
+    "anual": 681
+  },
+  "24043": {
+    "estacion": "Castrillo De Cabrera",
+    "indicativo": "1575F",
+    "km": 0.3,
+    "mes": 12,
+    "mm": 111,
+    "anual": 783
+  },
+  "24054": {
+    "estacion": "Villafer",
+    "indicativo": "2666",
+    "km": 2.2,
+    "mes": 12,
+    "mm": 57,
+    "anual": 453
+  },
+  "24055": {
+    "estacion": "Cimanes Del Tejar",
+    "indicativo": "2716",
+    "km": 0.5,
+    "mes": 12,
+    "mm": 75,
+    "anual": 571
+  },
+  "24059": {
+    "estacion": "Corullon",
+    "indicativo": "1570",
+    "km": 0.4,
+    "mes": 12,
+    "mm": 126,
+    "anual": 838
+  },
+  "24078": {
+    "estacion": "Gordoncillo",
+    "indicativo": "2679U",
+    "km": 0.1,
+    "mes": 10,
+    "mm": 56,
+    "anual": 417
+  },
+  "24086": {
+    "estacion": "Joarilla De Las Matas",
+    "indicativo": "2676",
+    "km": 0.1,
+    "mes": 10,
+    "mm": 58,
+    "anual": 441
+  },
+  "24087": {
+    "estacion": "Laguna Dalga",
+    "indicativo": "2747E",
+    "km": 0.1,
+    "mes": 12,
+    "mm": 59,
+    "anual": 458
+  },
+  "24089": {
+    "estacion": "Leon (Escuela De Capataces)",
+    "indicativo": "2652",
+    "km": 2.5,
+    "mes": 12,
+    "mm": 62,
+    "anual": 496
+  },
+  "24096": {
+    "estacion": "Maraña",
+    "indicativo": "2619",
+    "km": 0.2,
+    "mes": 11,
+    "mm": 206,
+    "anual": 1534
+  },
+  "24112": {
+    "estacion": "Peranzanes",
+    "indicativo": "1560U",
+    "km": 1.4,
+    "mes": 12,
+    "mm": 207,
+    "anual": 1430
+  },
+  "24115": {
+    "estacion": "Ponferrada",
+    "indicativo": "1549",
+    "km": 2.2,
+    "mes": 12,
+    "mm": 89,
+    "anual": 652
+  },
+  "24121": {
+    "estacion": "Puebla De Lillo",
+    "indicativo": "2632",
+    "km": 0.3,
+    "mes": 11,
+    "mm": 171,
+    "anual": 1346
+  },
+  "24123": {
+    "estacion": "Villameca",
+    "indicativo": "2728",
+    "km": 3.0,
+    "mes": 12,
+    "mm": 103,
+    "anual": 696
+  },
+  "24134": {
+    "estacion": "La Robla (Central Termica)",
+    "indicativo": "2650A",
+    "km": 0.9,
+    "mes": 12,
+    "mm": 107,
+    "anual": 765
+  },
+  "24139": {
+    "estacion": "Sahagun",
+    "indicativo": "2674",
+    "km": 0.1,
+    "mes": 10,
+    "mm": 63,
+    "anual": 480
+  },
+  "24145": {
+    "estacion": "La Majua",
+    "indicativo": "2692",
+    "km": 2.2,
+    "mes": 12,
+    "mm": 133,
+    "anual": 979
+  },
+  "24158": {
+    "estacion": "Callejo De Ordas",
+    "indicativo": "2708E",
+    "km": 1.3,
+    "mes": 12,
+    "mm": 96,
+    "anual": 692
+  },
+  "24164": {
+    "estacion": "Rabanal De Luna",
+    "indicativo": "2697",
+    "km": 1.5,
+    "mes": 12,
+    "mm": 152,
+    "anual": 1160
+  },
+  "24168": {
+    "estacion": "Toral De Los Guzmanes",
+    "indicativo": "2665",
+    "km": 0.3,
+    "mes": 10,
+    "mm": 56,
+    "anual": 419
+  },
+  "24181": {
+    "estacion": "Valderas",
+    "indicativo": "2680",
+    "km": 0.2,
+    "mes": 10,
+    "mm": 57,
+    "anual": 432
+  },
+  "24183": {
+    "estacion": "Taranilla",
+    "indicativo": "2667O",
+    "km": 3.3,
+    "mes": 12,
+    "mm": 120,
+    "anual": 906
+  },
+  "24185": {
+    "estacion": "Val De San Lorenzo",
+    "indicativo": "2736U",
+    "km": 0.1,
+    "mes": 12,
+    "mm": 65,
+    "anual": 483
+  },
+  "24187": {
+    "estacion": "Palacios De Fontecha",
+    "indicativo": "2662",
+    "km": 3.3,
+    "mes": 5,
+    "mm": 59,
+    "anual": 479
+  },
+  "24189": {
+    "estacion": "León/Virgen Del Camino",
+    "indicativo": "2661",
+    "km": 3.6,
+    "mes": 12,
+    "mm": 66,
+    "anual": 515
+  },
+  "24209": {
+    "estacion": "Anunciada-Villafranca Del Bier-Zo",
+    "indicativo": "1569A",
+    "km": 0.2,
+    "mes": 12,
+    "mm": 127,
+    "anual": 827
+  },
+  "24210": {
+    "estacion": "Brañuelas",
+    "indicativo": "2730",
+    "km": 3.3,
+    "mes": 12,
+    "mm": 136,
+    "anual": 894
+  },
+  "24212": {
+    "estacion": "Villamañan",
+    "indicativo": "2663",
+    "km": 0.2,
+    "mes": 10,
+    "mm": 67,
+    "anual": 508
+  },
+  "24214": {
+    "estacion": "Villamejil",
+    "indicativo": "2729",
+    "km": 0.3,
+    "mes": 12,
+    "mm": 74,
+    "anual": 568
+  },
+  "24224": {
+    "estacion": "Villares De Orbigo",
+    "indicativo": "2721",
+    "km": 0.1,
+    "mes": 12,
+    "mm": 62,
+    "anual": 481
+  },
+  "26002": {
+    "estacion": "Logroño/Agoncillo",
+    "indicativo": "9170",
+    "km": 3.3,
+    "mes": 5,
+    "mm": 47,
+    "anual": 405
+  },
+  "26011": {
+    "estacion": "Alfaro 'Escuelas'",
+    "indicativo": "9293",
+    "km": 0.4,
+    "mes": 4,
+    "mm": 42,
+    "anual": 320
+  },
+  "26018": {
+    "estacion": "Arnedo Escuela",
+    "indicativo": "9192",
+    "km": 0.6,
+    "mes": 5,
+    "mm": 60,
+    "anual": 436
+  },
+  "26026": {
+    "estacion": "Baños De Rio Tobia",
+    "indicativo": "9138Z",
+    "km": 0.3,
+    "mes": 5,
+    "mm": 64,
+    "anual": 485
+  },
+  "26037": {
+    "estacion": "Camprovin",
+    "indicativo": "9139",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 72,
+    "anual": 508
+  },
+  "26046": {
+    "estacion": "Cenicero Industrial",
+    "indicativo": "9145A",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 50,
+    "anual": 433
+  },
+  "26054": {
+    "estacion": "Cornago",
+    "indicativo": "9287F",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 62,
+    "anual": 439
+  },
+  "26056": {
+    "estacion": "Cuzcurrita Rio Tiron",
+    "indicativo": "9115I",
+    "km": 0.3,
+    "mes": 5,
+    "mm": 60,
+    "anual": 458
+  },
+  "26067": {
+    "estacion": "Aldeanueva En Cameros",
+    "indicativo": "9155",
+    "km": 2.9,
+    "mes": 5,
+    "mm": 84,
+    "anual": 674
+  },
+  "26087": {
+    "estacion": "Leiva",
+    "indicativo": "9113U",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 59,
+    "anual": 444
+  },
+  "26089": {
+    "estacion": "Varea (Viveros Provedo)",
+    "indicativo": "9160",
+    "km": 2.7,
+    "mes": 5,
+    "mm": 46,
+    "anual": 379
+  },
+  "26112": {
+    "estacion": "Ortigosa Embalse",
+    "indicativo": "9156C",
+    "km": 2.3,
+    "mes": 5,
+    "mm": 76,
+    "anual": 627
+  },
+  "26125": {
+    "estacion": "Rincon De Soto",
+    "indicativo": "9194O",
+    "km": 0.2,
+    "mes": 4,
+    "mm": 59,
+    "anual": 447
+  },
+  "26130": {
+    "estacion": "San Millan De La Cogolla (Iberduero)",
+    "indicativo": "9140",
+    "km": 1.1,
+    "mes": 5,
+    "mm": 78,
+    "anual": 590
+  },
+  "26138": {
+    "estacion": "Santo Domingo De La Calzada",
+    "indicativo": "9118",
+    "km": 2.6,
+    "mes": 5,
+    "mm": 69,
+    "anual": 485
+  },
+  "26146": {
+    "estacion": "Soto En Cameros",
+    "indicativo": "9164",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 73,
+    "anual": 574
+  },
+  "26154": {
+    "estacion": "Cenicero Bodega",
+    "indicativo": "9145",
+    "km": 3.8,
+    "mes": 5,
+    "mm": 50,
+    "anual": 420
+  },
+  "26163": {
+    "estacion": "Sotes",
+    "indicativo": "9146",
+    "km": 0.5,
+    "mes": 5,
+    "mm": 59,
+    "anual": 484
+  },
+  "26164": {
+    "estacion": "Ventrosa (Iberduero)",
+    "indicativo": "9133",
+    "km": 0.3,
+    "mes": 12,
+    "mm": 87,
+    "anual": 721
+  },
+  "26178": {
+    "estacion": "Mansilla  Embalse",
+    "indicativo": "9131I",
+    "km": 1.6,
+    "mes": 12,
+    "mm": 97,
+    "anual": 740
+  },
+  "33003": {
+    "estacion": "Amieva (Camporriondi)",
+    "indicativo": "1186I",
+    "km": 2.9,
+    "mes": 11,
+    "mm": 146,
+    "anual": 1218
+  },
+  "33004": {
+    "estacion": "Aviles (Divina Pastora)",
+    "indicativo": "1210I",
+    "km": 0.8,
+    "mes": 11,
+    "mm": 128,
+    "anual": 1006
+  },
+  "33010": {
+    "estacion": "San Roman De Candamo",
+    "indicativo": "1252",
+    "km": 1.7,
+    "mes": 11,
+    "mm": 122,
+    "anual": 978
+  },
+  "33011": {
+    "estacion": "Cangas De Narcea",
+    "indicativo": "1260A",
+    "km": 1.0,
+    "mes": 11,
+    "mm": 122,
+    "anual": 970
+  },
+  "33012": {
+    "estacion": "San Martin De Bada",
+    "indicativo": "1201",
+    "km": 3.3,
+    "mes": 11,
+    "mm": 133,
+    "anual": 1138
+  },
+  "33024": {
+    "estacion": "Gijon",
+    "indicativo": "1208",
+    "km": 2.1,
+    "mes": 11,
+    "mm": 123,
+    "anual": 936
+  },
+  "33026": {
+    "estacion": "Grado",
+    "indicativo": "1251",
+    "km": 1.3,
+    "mes": 11,
+    "mm": 116,
+    "anual": 974
+  },
+  "33027": {
+    "estacion": "Embalse De Grandas De Salime",
+    "indicativo": "1314B",
+    "km": 3.2,
+    "mes": 11,
+    "mm": 123,
+    "anual": 984
+  },
+  "33028": {
+    "estacion": "San Antolin De Ibias",
+    "indicativo": "1309",
+    "km": 0.3,
+    "mes": 12,
+    "mm": 166,
+    "anual": 1219
+  },
+  "33036": {
+    "estacion": "Parres De Llanes",
+    "indicativo": "1183E",
+    "km": 2.4,
+    "mes": 11,
+    "mm": 139,
+    "anual": 1252
+  },
+  "33040": {
+    "estacion": "Viobes",
+    "indicativo": "1196E",
+    "km": 2.8,
+    "mes": 11,
+    "mm": 149,
+    "anual": 1185
+  },
+  "33043": {
+    "estacion": "Benia",
+    "indicativo": "1192I",
+    "km": 1.2,
+    "mes": 11,
+    "mm": 180,
+    "anual": 1433
+  },
+  "33044": {
+    "estacion": "Oviedo",
+    "indicativo": "1249I",
+    "km": 2.5,
+    "mes": 11,
+    "mm": 115,
+    "anual": 960
+  },
+  "33048": {
+    "estacion": "Sanzo",
+    "indicativo": "1314E",
+    "km": 1.3,
+    "mes": 11,
+    "mm": 150,
+    "anual": 1162
+  },
+  "33052": {
+    "estacion": "Proaza",
+    "indicativo": "1239I",
+    "km": 0.2,
+    "mes": 11,
+    "mm": 116,
+    "anual": 972
+  },
+  "33057": {
+    "estacion": "Soto De Ribera",
+    "indicativo": "1235",
+    "km": 0.7,
+    "mes": 11,
+    "mm": 110,
+    "anual": 968
+  },
+  "33067": {
+    "estacion": "Rioseco De Sobrescobio",
+    "indicativo": "1216",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 171,
+    "anual": 1353
+  },
+  "33071": {
+    "estacion": "Taramundi (Lorido)",
+    "indicativo": "1340A",
+    "km": 0.2,
+    "mes": 11,
+    "mm": 152,
+    "anual": 1236
+  },
+  "33074": {
+    "estacion": "Pianton",
+    "indicativo": "1332E",
+    "km": 1.9,
+    "mes": 11,
+    "mm": 147,
+    "anual": 1155
+  },
+  "33077": {
+    "estacion": "Oneta",
+    "indicativo": "1327",
+    "km": 3.3,
+    "mes": 11,
+    "mm": 199,
+    "anual": 1636
+  },
+  "34004": {
+    "estacion": "Pantano De Aguilar",
+    "indicativo": "2243",
+    "km": 1.6,
+    "mes": 11,
+    "mm": 84,
+    "anual": 696
+  },
+  "34012": {
+    "estacion": "Antiguedad",
+    "indicativo": "2354E",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 63,
+    "anual": 527
+  },
+  "34017": {
+    "estacion": "Astudillo (Carralobo)",
+    "indicativo": "2293A",
+    "km": 0.3,
+    "mes": 10,
+    "mm": 55,
+    "anual": 448
+  },
+  "34023": {
+    "estacion": "Venta De Baños (Azucarera)",
+    "indicativo": "2403",
+    "km": 0.5,
+    "mes": 12,
+    "mm": 51,
+    "anual": 412
+  },
+  "34037": {
+    "estacion": "Buenavista De Valdavia",
+    "indicativo": "2275",
+    "km": 1.2,
+    "mes": 12,
+    "mm": 75,
+    "anual": 608
+  },
+  "34038": {
+    "estacion": "Bustillo De La Vega",
+    "indicativo": "2371",
+    "km": 0.1,
+    "mes": 10,
+    "mm": 64,
+    "anual": 494
+  },
+  "34047": {
+    "estacion": "Carrion De Los Condes (C.D.)",
+    "indicativo": "2374A",
+    "km": 0.2,
+    "mes": 10,
+    "mm": 59,
+    "anual": 479
+  },
+  "34049": {
+    "estacion": "Villanueva De La Pena",
+    "indicativo": "2278I",
+    "km": 3.1,
+    "mes": 12,
+    "mm": 115,
+    "anual": 876
+  },
+  "34051": {
+    "estacion": "Castillo De Onielo",
+    "indicativo": "2404E",
+    "km": 1.5,
+    "mes": 5,
+    "mm": 52,
+    "anual": 421
+  },
+  "34052": {
+    "estacion": "Castrillo De Villavega",
+    "indicativo": "2277E",
+    "km": 2.3,
+    "mes": 12,
+    "mm": 64,
+    "anual": 502
+  },
+  "34055": {
+    "estacion": "Cervatos De La Cueza",
+    "indicativo": "2375",
+    "km": 0.2,
+    "mes": 12,
+    "mm": 64,
+    "anual": 523
+  },
+  "34056": {
+    "estacion": "Cervera De Pisuerga",
+    "indicativo": "2234",
+    "km": 0.3,
+    "mes": 12,
+    "mm": 123,
+    "anual": 968
+  },
+  "34058": {
+    "estacion": "Cevico Navero",
+    "indicativo": "2404",
+    "km": 0.0,
+    "mes": 12,
+    "mm": 59,
+    "anual": 489
+  },
+  "34069": {
+    "estacion": "Dueñas (Canal De Castilla)",
+    "indicativo": "2406A",
+    "km": 0.0,
+    "mes": 5,
+    "mm": 56,
+    "anual": 444
+  },
+  "34074": {
+    "estacion": "Fromista",
+    "indicativo": "2383",
+    "km": 0.1,
+    "mes": 10,
+    "mm": 55,
+    "anual": 424
+  },
+  "34083": {
+    "estacion": "Herrera De Pisuerga (Propasi)",
+    "indicativo": "2258B",
+    "km": 0.2,
+    "mes": 12,
+    "mm": 68,
+    "anual": 569
+  },
+  "34098": {
+    "estacion": "Magaz",
+    "indicativo": "2358",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 55,
+    "anual": 422
+  },
+  "34108": {
+    "estacion": "Monzon De Campos",
+    "indicativo": "2386",
+    "km": 0.1,
+    "mes": 12,
+    "mm": 55,
+    "anual": 452
+  },
+  "34120": {
+    "estacion": "Palencia (Escl Cap Agraria)",
+    "indicativo": "2401B",
+    "km": 2.1,
+    "mes": 10,
+    "mm": 51,
+    "anual": 428
+  },
+  "34134": {
+    "estacion": "Polentinos",
+    "indicativo": "2231",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 120,
+    "anual": 974
+  },
+  "34136": {
+    "estacion": "Celadilla Del Rio",
+    "indicativo": "2369E",
+    "km": 3.5,
+    "mes": 12,
+    "mm": 77,
+    "anual": 623
+  },
+  "34141": {
+    "estacion": "Quintana Del Puente",
+    "indicativo": "2354",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 55,
+    "anual": 464
+  },
+  "34147": {
+    "estacion": "Renedo De La Vega",
+    "indicativo": "2372",
+    "km": 0.1,
+    "mes": 10,
+    "mm": 65,
+    "anual": 513
+  },
+  "34152": {
+    "estacion": "Revenga De Campos",
+    "indicativo": "2382",
+    "km": 0.2,
+    "mes": 10,
+    "mm": 61,
+    "anual": 489
+  },
+  "34155": {
+    "estacion": "Becerril De Campos (Las Char- Cas)",
+    "indicativo": "2398",
+    "km": 3.6,
+    "mes": 10,
+    "mm": 52,
+    "anual": 414
+  },
+  "34157": {
+    "estacion": "Saldaña",
+    "indicativo": "2370",
+    "km": 0.2,
+    "mes": 10,
+    "mm": 75,
+    "anual": 601
+  },
+  "34158": {
+    "estacion": "San Mames De Zalima",
+    "indicativo": "2240",
+    "km": 1.9,
+    "mes": 12,
+    "mm": 83,
+    "anual": 665
+  },
+  "34182": {
+    "estacion": "Torquemada",
+    "indicativo": "2356",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 60,
+    "anual": 475
+  },
+  "34185": {
+    "estacion": "La Lastra",
+    "indicativo": "2361",
+    "km": 1.4,
+    "mes": 10,
+    "mm": 139,
+    "anual": 1042
+  },
+  "34199": {
+    "estacion": "Pantano De Compuerto",
+    "indicativo": "2363",
+    "km": 3.3,
+    "mes": 12,
+    "mm": 147,
+    "anual": 1107
+  },
+  "34216": {
+    "estacion": "Villalcon",
+    "indicativo": "2389",
+    "km": 0.1,
+    "mes": 10,
+    "mm": 55,
+    "anual": 449
+  },
+  "34225": {
+    "estacion": "Villamuriel De Cerrato",
+    "indicativo": "2402",
+    "km": 0.2,
+    "mes": 10,
+    "mm": 54,
+    "anual": 434
+  },
+  "34227": {
+    "estacion": "Villanueva Del Rebollar",
+    "indicativo": "2392",
+    "km": 0.2,
+    "mes": 10,
+    "mm": 61,
+    "anual": 497
+  },
+  "34243": {
+    "estacion": "Villoldo",
+    "indicativo": "2374E",
+    "km": 0.2,
+    "mes": 10,
+    "mm": 58,
+    "anual": 495
+  },
+  "34901": {
+    "estacion": "Osorno",
+    "indicativo": "2278",
+    "km": 0.1,
+    "mes": 10,
+    "mm": 64,
+    "anual": 522
+  },
+  "34904": {
+    "estacion": "El Campo (Urbaneja)",
+    "indicativo": "2225",
+    "km": 1.7,
+    "mes": 11,
+    "mm": 117,
+    "anual": 944
+  },
+  "39001": {
+    "estacion": "Novales",
+    "indicativo": "1155U",
+    "km": 0.4,
+    "mes": 11,
+    "mm": 162,
+    "anual": 1274
+  },
+  "39002": {
+    "estacion": "Coterillo De Ampuero",
+    "indicativo": "1095E",
+    "km": 1.3,
+    "mes": 11,
+    "mm": 182,
+    "anual": 1383
+  },
+  "39014": {
+    "estacion": "Teran",
+    "indicativo": "1136E",
+    "km": 0.8,
+    "mes": 11,
+    "mm": 160,
+    "anual": 1235
+  },
+  "39016": {
+    "estacion": "Santander/Parayas",
+    "indicativo": "1109",
+    "km": 2.0,
+    "mes": 11,
+    "mm": 157,
+    "anual": 1129
+  },
+  "39022": {
+    "estacion": "Tama",
+    "indicativo": "1174I",
+    "km": 0.6,
+    "mes": 11,
+    "mm": 97,
+    "anual": 688
+  },
+  "39023": {
+    "estacion": "Treto",
+    "indicativo": "1096U",
+    "km": 1.9,
+    "mes": 11,
+    "mm": 170,
+    "anual": 1239
+  },
+  "39031": {
+    "estacion": "Meruelo-Vertedero",
+    "indicativo": "1100E",
+    "km": 3.4,
+    "mes": 11,
+    "mm": 201,
+    "anual": 1507
+  },
+  "39035": {
+    "estacion": "Laredo",
+    "indicativo": "1086",
+    "km": 0.5,
+    "mes": 11,
+    "mm": 135,
+    "anual": 1046
+  },
+  "39037": {
+    "estacion": "El Mercadillo De Lierganes",
+    "indicativo": "1104O",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 189,
+    "anual": 1480
+  },
+  "39042": {
+    "estacion": "Ceceñas",
+    "indicativo": "1105U",
+    "km": 1.3,
+    "mes": 11,
+    "mm": 180,
+    "anual": 1370
+  },
+  "39045": {
+    "estacion": "Mirones",
+    "indicativo": "1104",
+    "km": 2.3,
+    "mes": 11,
+    "mm": 237,
+    "anual": 1872
+  },
+  "39046": {
+    "estacion": "Molledo De Portolin",
+    "indicativo": "1144",
+    "km": 0.7,
+    "mes": 11,
+    "mm": 138,
+    "anual": 1069
+  },
+  "39050": {
+    "estacion": "Valdeprado (Pesaguero)",
+    "indicativo": "1172U",
+    "km": 2.7,
+    "mes": 11,
+    "mm": 116,
+    "anual": 856
+  },
+  "39063": {
+    "estacion": "Rozadio",
+    "indicativo": "1161I",
+    "km": 4.0,
+    "mes": 11,
+    "mm": 144,
+    "anual": 1119
+  },
+  "39066": {
+    "estacion": "Ruente",
+    "indicativo": "1137R",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 187,
+    "anual": 1525
+  },
+  "39073": {
+    "estacion": "Santander Ojaiz",
+    "indicativo": "1112E",
+    "km": 1.7,
+    "mes": 11,
+    "mm": 160,
+    "anual": 1156
+  },
+  "39088": {
+    "estacion": "Tresviso",
+    "indicativo": "1176",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 254,
+    "anual": 1869
+  },
+  "39098": {
+    "estacion": "Villacarriedo",
+    "indicativo": "1124",
+    "km": 0.2,
+    "mes": 11,
+    "mm": 186,
+    "anual": 1471
+  },
+  "39099": {
+    "estacion": "El Tojo-Revilla",
+    "indicativo": "1113C",
+    "km": 2.6,
+    "mes": 11,
+    "mm": 169,
+    "anual": 1230
+  },
+  "39100": {
+    "estacion": "San Martin De Villafufre",
+    "indicativo": "1127",
+    "km": 0.2,
+    "mes": 11,
+    "mm": 194,
+    "anual": 1497
+  },
+  "40033": {
+    "estacion": "Cabañas De Polendos (El Quin- Tanar)",
+    "indicativo": "2198",
+    "km": 3.1,
+    "mes": 5,
+    "mm": 70,
+    "anual": 541
+  },
+  "40039": {
+    "estacion": "Campo De San Pedro",
+    "indicativo": "2137",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 62,
+    "anual": 468
+  },
+  "40041": {
+    "estacion": "Cantimpalos",
+    "indicativo": "2199",
+    "km": 0.2,
+    "mes": 10,
+    "mm": 57,
+    "anual": 461
+  },
+  "40052": {
+    "estacion": "Cedillo De La Torre",
+    "indicativo": "2136",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 73,
+    "anual": 578
+  },
+  "40054": {
+    "estacion": "Cerezo De Arriba",
+    "indicativo": "2152",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 72,
+    "anual": 581
+  },
+  "40076": {
+    "estacion": "El Espinar",
+    "indicativo": "2473",
+    "km": 0.2,
+    "mes": 11,
+    "mm": 88,
+    "anual": 677
+  },
+  "40077": {
+    "estacion": "La Higuera",
+    "indicativo": "2195",
+    "km": 1.6,
+    "mes": 5,
+    "mm": 62,
+    "anual": 456
+  },
+  "40079": {
+    "estacion": "Fresno De Cantespino",
+    "indicativo": "2135",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 68,
+    "anual": 522
+  },
+  "40086": {
+    "estacion": "Fuentepelayo",
+    "indicativo": "2206",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 64,
+    "anual": 494
+  },
+  "40100": {
+    "estacion": "Hontalbilla",
+    "indicativo": "2189",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 62,
+    "anual": 498
+  },
+  "40111": {
+    "estacion": "Lastras Del Pozo",
+    "indicativo": "2477",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 62,
+    "anual": 450
+  },
+  "40115": {
+    "estacion": "Maderuelo",
+    "indicativo": "2138",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 53,
+    "anual": 409
+  },
+  "40121": {
+    "estacion": "Martin Muñoz De Las Posadas",
+    "indicativo": "2497",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 63,
+    "anual": 440
+  },
+  "40123": {
+    "estacion": "Matabuena",
+    "indicativo": "2180",
+    "km": 0.1,
+    "mes": 11,
+    "mm": 78,
+    "anual": 651
+  },
+  "40138": {
+    "estacion": "Nava De La Asuncion",
+    "indicativo": "2501",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 54,
+    "anual": 390
+  },
+  "40141": {
+    "estacion": "Navalmanzano",
+    "indicativo": "2207",
+    "km": 0.3,
+    "mes": 10,
+    "mm": 58,
+    "anual": 466
+  },
+  "40145": {
+    "estacion": "Navas De Oro",
+    "indicativo": "2483",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 55,
+    "anual": 420
+  },
+  "40146": {
+    "estacion": "Navas De San Antonio",
+    "indicativo": "2474",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 64,
+    "anual": 490
+  },
+  "40152": {
+    "estacion": "Otero De Herreros",
+    "indicativo": "2467",
+    "km": 0.0,
+    "mes": 5,
+    "mm": 68,
+    "anual": 487
+  },
+  "40164": {
+    "estacion": "Rapariegos",
+    "indicativo": "2459",
+    "km": 0.1,
+    "mes": 10,
+    "mm": 51,
+    "anual": 391
+  },
+  "40170": {
+    "estacion": "Riaza",
+    "indicativo": "2125",
+    "km": 0.2,
+    "mes": 10,
+    "mm": 72,
+    "anual": 613
+  },
+  "40178": {
+    "estacion": "San Cristobal De La Vega",
+    "indicativo": "2460",
+    "km": 0.3,
+    "mes": 10,
+    "mm": 53,
+    "anual": 401
+  },
+  "40179": {
+    "estacion": "Sanchonuño",
+    "indicativo": "2208",
+    "km": 0.2,
+    "mes": 5,
+    "mm": 59,
+    "anual": 460
+  },
+  "40183": {
+    "estacion": "San Miguel De Bernuy",
+    "indicativo": "2162",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 61,
+    "anual": 482
+  },
+  "40189": {
+    "estacion": "Santiuste De San Juan Bautista",
+    "indicativo": "2502",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 54,
+    "anual": 424
+  },
+  "40194": {
+    "estacion": "Segovia",
+    "indicativo": "2465",
+    "km": 0.6,
+    "mes": 5,
+    "mm": 62,
+    "anual": 464
+  },
+  "40195": {
+    "estacion": "Sepulveda",
+    "indicativo": "2157",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 57,
+    "anual": 470
+  },
+  "40205": {
+    "estacion": "Torreiglesias",
+    "indicativo": "2196",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 65,
+    "anual": 498
+  },
+  "40208": {
+    "estacion": "Turegano",
+    "indicativo": "2186",
+    "km": 0.3,
+    "mes": 5,
+    "mm": 60,
+    "anual": 485
+  },
+  "40225": {
+    "estacion": "Villacastin",
+    "indicativo": "2479",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 56,
+    "anual": 451
+  },
+  "40901": {
+    "estacion": "Ortigosa Del Monte",
+    "indicativo": "2469",
+    "km": 0.1,
+    "mes": 5,
+    "mm": 80,
+    "anual": 615
+  },
+  "48001": {
+    "estacion": "Abadiano (Mendiola)",
+    "indicativo": "1070",
+    "km": 1.2,
+    "mes": 11,
+    "mm": 172,
+    "anual": 1418
+  },
+  "48006": {
+    "estacion": "Aranzazu",
+    "indicativo": "1075E",
+    "km": 0.8,
+    "mes": 11,
+    "mm": 168,
+    "anual": 1348
+  },
+  "48012": {
+    "estacion": "Bakio",
+    "indicativo": "1057E",
+    "km": 0.4,
+    "mes": 11,
+    "mm": 171,
+    "anual": 1307
+  },
+  "48034": {
+    "estacion": "Ermua",
+    "indicativo": "1049U",
+    "km": 0.8,
+    "mes": 11,
+    "mm": 178,
+    "anual": 1457
+  },
+  "48057": {
+    "estacion": "Lekeitio-Agustinas",
+    "indicativo": "1055A",
+    "km": 0.3,
+    "mes": 11,
+    "mm": 147,
+    "anual": 1167
+  },
+  "48090": {
+    "estacion": "Balmaseda",
+    "indicativo": "1078E",
+    "km": 0.9,
+    "mes": 11,
+    "mm": 164,
+    "anual": 1280
+  },
+  "48901": {
+    "estacion": "Bilbao/Aeropuerto",
+    "indicativo": "1082",
+    "km": 1.7,
+    "mes": 11,
+    "mm": 147,
+    "anual": 1120
+  },
+  "48905": {
+    "estacion": "Derio-Neiker",
+    "indicativo": "1081U",
+    "km": 1.9,
+    "mes": 11,
+    "mm": 175,
+    "anual": 1330
+  }
+}

@@ -23,3 +23,6 @@ def perfil(codigo, nombre, cabecera):
             f'<div><dt>Superficie municipal</dt><dd>{extension} km²</dd></div>'
             f'<div><dt>Población de referencia¹</dt><dd>{habitantes} habitantes</dd></div></dl>'
             '<small>¹ Datos municipales de la edición de octubre de 2025.</small></section>')
+
+# Se mantienen las fichas actuales y se añade orientación cuando hay datos o contexto específico.
+from territorio_local import orientacion_local, orientacion_provincial

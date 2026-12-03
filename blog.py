@@ -1,6 +1,7 @@
 """Artículos originales de Alero Norte, ordenados para la portada del blog."""
 from html import escape
 from cuaderno import LECTURAS
+from invierno import INVIERNO
 
 ARTICULOS = [
     {
@@ -66,13 +67,15 @@ def publicar_blog(page, groups, provincias):
     base = '/blog/'
     estilo = '<link rel="stylesheet" href="/assets/blog.css">'
     tarjetas = []
-    for articulo in LECTURAS + ARTICULOS:
+    for articulo in INVIERNO + LECTURAS + ARTICULOS:
         ruta = base + articulo['slug'] + '/'
         titulo = escape(articulo['title'])
         foto = '/assets/obras/' + articulo['img']
         miniatura = '/assets/obras/' + articulo.get('miniatura', articulo['img'] + '-small.webp')
         tarjetas.append(f'<article><a href="{ruta}"><img src="{miniatura}" alt="" loading="lazy"><h2>{titulo}</h2></a><p>{escape(articulo["intro"])}</p></article>')
-        texto = (f'<article class="lectura-blog"><p class="firma-blog">Alero Norte · <time datetime="2026-11-26">26 de noviembre de 2026</time></p>'
+        fecha = escape(articulo.get('date', '2026-11-26'), quote=True)
+        fecha_visible = escape(articulo.get('date_label', '26 de noviembre de 2026'))
+        texto = (f'<article class="lectura-blog"><p class="firma-blog">Alero Norte · <time datetime="{fecha}">{fecha_visible}</time></p>'
                  f'<figure><img src="{foto}.webp" alt="{escape(articulo["alt"])}"><figcaption>{escape(articulo["alt"])}</figcaption></figure>'
                  + articulo['body'] + '<p><a href="/blog/">Volver al blog</a></p></article>')
         page(ruta, articulo['title'], articulo['intro'], texto, [(base, 'Blog')], extra=estilo, tras_presupuesto=pueblos)
