@@ -101,6 +101,11 @@ ejemplos = {
     'reparacion-de-goteras': ('El paso del agua junto a una chimenea', 'En Idiazabal fotografiamos fragmentos de teja sobre la chapa que recoge el agua de dos pendientes. Si tienes una mancha en el interior, anota cuándo aparece y en qué habitación. Esa información se puede contrastar con el recorrido del agua en la cubierta.', '/zonas/gipuzkoa/idiazabal/#trabajo', 'Ver el trabajo de goteras en Idiazabal'),
     'reparacion-de-tejados': ('Cómo se localiza una teja partida en las fotografías', 'En Comillas, una foto general permite seguir las hileras hasta el canalón. En el detalle se distingue la fisura en la teja que queda junto al remate metálico.', '/zonas/cantabria/comillas/#trabajo', 'Ver el detalle de la cubierta de Comillas'),
 }
+servicios_con_motivo = {
+    'limpieza-de-canalones', 'limpieza-de-tejados', 'reparacion-de-goteras',
+    'reparacion-de-canalones-y-bajantes', 'reparacion-de-tejados',
+    'pintura-de-fachadas', 'albanileria-de-fachadas'
+}
 for group,title,desc,data in [('servicios','Servicios de canalones y tejados','Elige la intervención según lo que ocurre en tu cubierta.',SERVICIOS),('guias','Guías para viviendas y comunidades','Orientación para describir una incidencia, organizar el mantenimiento y comparar el alcance de una reparación.',GUIAS)]:
     path='/'+group+'/'
     page(path,title,desc,cards((path+k+'/',v['title'],v['intro']) for k,v in data.items())+(portada_comunidades if group=='servicios' else '<section><h2>Herramientas prácticas</h2>'+cards([('/guias/orientador-de-goteras/','Orientador de goteras','Identifica la incidencia por el lugar donde aparece.'),('/guias/registro-de-mantenimiento/','Registro de mantenimiento','Ficha para imprimir o descargar para comunidades.'),('/blog/goteras-con-lluvia-y-viento/','Goteras con lluvia y viento','Qué observar cuando la filtración depende de las rachas.'),('/blog/heladas-y-deshielo-en-el-tejado/','Heladas y deshielo','Señales después de una noche de frío.'),('/blog/condensacion-o-filtracion-en-el-techo/','Condensación o filtración','Distingue patrones de humedad antes de pedir una revisión.')])+'</section>'))
@@ -109,11 +114,16 @@ for group,title,desc,data in [('servicios','Servicios de canalones y tejados','E
         if group == 'servicios' and k in ejemplos:
             pregunta, texto, destino, etiqueta = ejemplos[k]
             body += '<section><h2>'+escape(pregunta)+'</h2><p>'+escape(texto)+'</p><p>'+link(destino, etiqueta)+'</p></section>'
+        if group == 'servicios' and k == 'limpieza-de-tejados':
+            body += '<section><h2>Musgo entre las tejas: el ejemplo de Muskiz</h2><p>En la foto de este trabajo, el musgo ocupa las juntas de varias hileras. Si te pasa algo parecido, manda una foto general tomada desde el suelo e indica si afecta a un solo faldón o a varios. Así podemos valorar el alcance sin confundir la limpieza con una reparación por gotera.</p><p>'+link('/zonas/bizkaia/muskiz/#limpieza-muskiz','Ver el tejado de Muskiz')+'</p></section>'
         if group == 'servicios' and k == 'reparacion-de-goteras':
             body += '<section><h2>¿Todavía no sabes por dónde entra el agua?</h2><p>'+link('/guias/orientador-de-goteras/','Consultar el orientador de manchas y filtraciones')+'</p></section>'
         if group == 'servicios' and k == 'mantenimiento-de-tejados-para-comunidades':
             body += enlace_registro()
-        page(path+k+'/',v['title'],v['intro'],body+'<p>'+link('/preparar-consulta/','Preparar los datos para una consulta')+'</p>',[(path,title)])
+        consulta = '/preparar-consulta/'
+        if group == 'servicios' and k in servicios_con_motivo:
+            consulta += '#' + urlencode({'servicio': k})
+        page(path+k+'/',v['title'],v['intro'],body+'<p>'+link(consulta,'Preparar los datos para una consulta')+'</p>',[(path,title)])
 page('/guias/orientador-de-goteras/','Orientador de goteras y humedades','Elige dónde aparece el agua y descubre qué observaciones pueden ayudar a localizar su origen.',orientador(),[('/guias/','Guías')])
 page('/guias/registro-de-mantenimiento/','Ficha de mantenimiento de tejados y canalones','Registro imprimible de intervenciones, incidencias y revisiones para comunidades y administradores.',registro(),[('/guias/','Guías')])
 import aranda

@@ -52,6 +52,7 @@ async function cargarDias(panel) {
     const hoy = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
     const dias = [...doc.querySelectorAll('prediccion > dia')].filter(d => d.getAttribute('fecha') >= hoy).slice(0,3);
     if (!dias.length) throw Error();
+    let tramosUtc = false;
     for (const d of dias) {
       const card = document.createElement('article');
       const line = (tag, value) => { const el=document.createElement(tag); el.textContent=value; card.append(el); };
@@ -63,10 +64,17 @@ async function cargarDias(panel) {
       for(const e of partes){
         const periodo=e.getAttribute('periodo');
         const attr=periodo?'[periodo="'+periodo+'"]':':not([periodo])';
-        line('strong',(periodo && periodo!=='00-24'?periodo+' h · ':'')+e.getAttribute('descripcion'));
+        const tramo = periodo && periodo!=='00-24';
+        if (tramo) tramosUtc = true;
+        line('strong',(tramo?periodo+' h UTC · ':'')+e.getAttribute('descripcion'));
         line('p','Lluvia: '+val('prob_precipitacion'+attr)+' % · Viento: '+val('viento'+attr+' velocidad')+' km/h');
       }
       panel.append(card);
+    }
+    if (tramosUtc) {
+      const note = document.createElement('p');
+      note.textContent = 'Tramos diarios en UTC: +1 h en horario de invierno y +2 h en horario de verano.';
+      panel.before(note);
     }
   } catch { panel.textContent='Previsión diaria no disponible. Puedes consultarla en el enlace de AEMET.'; }
 }

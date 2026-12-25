@@ -1,9 +1,12 @@
 const solicitud = document.getElementById('solicitud-presupuesto');
 if (solicitud) {
   const localidad = new URLSearchParams(location.hash.slice(1)).get('localidad');
-  const valida = localidad && Array.from(document.querySelectorAll('#localidades li')).some(li => li.textContent === localidad);
-  if (valida) {
-    const lugar = localidad + ' (' + solicitud.elements.lugar.value + ')';
+  const selector = document.querySelector('#localidades #localidad-visita');
+  const opcion = localidad && selector && Array.from(selector.options).slice(1)
+    .find(item => item.textContent.trim() === localidad && !item.disabled);
+  if (opcion) {
+    const lugar = opcion.value;
+    selector.value = lugar;
     solicitud.elements.lugar.value = lugar;
     for (const enlace of document.querySelectorAll('a[href*="municipio="], a[href^="https://wa.me/"]')) {
       const url = new URL(enlace.href);

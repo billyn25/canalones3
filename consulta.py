@@ -28,7 +28,7 @@ def form():
 <button type="button" class="button" data-copy>Copiar texto</button>
 <button type="button" class="button" data-save>Descargar texto</button>
 <a class="button" data-share hidden target="_blank" rel="noopener noreferrer">Abrir en WhatsApp</a><p role="status"></p></section>
-<script defer src="/assets/consulta.js"></script></section>"""
+<script defer src="/assets/consulta.js?v=servicio-1"></script></section>"""
 
 def presupuesto(lugar='', direcciones=None):
     campos_direccion = ''

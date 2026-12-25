@@ -25,7 +25,9 @@ def foto(nombre, pie):
     mini=nombre+'-small.webp'
     local=Path(__file__).parent/'assets'/'obras'/mini
     src='/assets/obras/'+mini if local.exists() else ORIGINALES+mini
-    return f'<figure><a data-foto href="{ORIGINALES}{nombre}.webp"><img loading="lazy" src="{src}" alt="{escape(pie,quote=True)}"></a><figcaption>{escape(pie)}</figcaption></figure>'
+    grande=Path(__file__).parent/'assets'/'obras'/'archivo'/(nombre+'.webp')
+    href='/assets/obras/archivo/'+nombre+'.webp' if grande.exists() else ORIGINALES+nombre+'.webp'
+    return f'<figure><a data-foto href="{href}"><img loading="lazy" src="{src}" alt="{escape(pie,quote=True)}"></a><figcaption>{escape(pie)}</figcaption></figure>'
 
 def album():
     usados=set()
@@ -52,9 +54,10 @@ def destacados(incluir_leon=False):
         nombre,pie=fotos[1]
         tarjetas+=f'<a class="obra-tarjeta" href="/zonas/bizkaia/{slug}/#trabajo"><img loading="lazy" src="/assets/obras/{nombre}-small.webp" alt="{pie}"><div><small>{lugar}</small><strong>{titulo}</strong><span>Ver el trabajo</span></div></a>'
     titulo='Trabajos en Bizkaia'
+    muskiz = '<a class="obra-tarjeta" href="/zonas/bizkaia/muskiz/#limpieza-muskiz"><img loading="lazy" src="/assets/obras/muskiz/musgo.webp" alt="Musgo entre las hileras de tejas de una vivienda en Muskiz"><div><small>Muskiz · Bizkaia</small><strong>Limpieza de un tejado con musgo</strong><span>Ver el trabajo en Muskiz</span></div></a>'
+    tarjetas = muskiz + tarjetas
     if incluir_leon:
-        muskiz = '<a class="obra-tarjeta" href="/zonas/bizkaia/muskiz/#limpieza-muskiz"><img loading="lazy" src="/assets/obras/muskiz/musgo.webp" alt="Musgo entre las hileras de tejas de una vivienda en Muskiz"><div><small>Muskiz · Bizkaia</small><strong>Limpieza de un tejado con musgo</strong><span>Ver el trabajo en Muskiz</span></div></a>'
-        tarjetas = muskiz + tarjetas + tarjeta_leon()
+        tarjetas += tarjeta_leon()
         titulo='Trabajos de canalones y cubiertas'
     return '<section class="wrap archivo-obras"><h2>'+titulo+'</h2><div class="fotos-obra">'+tarjetas+'</div><p><a href="/galeria/">Abrir la galería de fotografías</a></p></section>'
 

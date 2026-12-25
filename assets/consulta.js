@@ -7,6 +7,17 @@
   form.hidden = false;
   if (location.hash === '#comunidad') form.elements.inmueble.value = 'Comunidad de vecinos';
   form.elements.lugar.value = (new URLSearchParams(location.search).get('municipio') || '').slice(0, 140);
+  const servicios = {
+    'limpieza-de-canalones': 'Limpieza de canalones',
+    'limpieza-de-tejados': 'Limpieza de tejado',
+    'reparacion-de-goteras': 'Gotera o filtración',
+    'reparacion-de-canalones-y-bajantes': 'Reparación de canalón o bajante',
+    'reparacion-de-tejados': 'Reparación de tejado',
+    'pintura-de-fachadas': 'Pintura de fachadas',
+    'albanileria-de-fachadas': 'Albañilería de fachadas'
+  };
+  const servicio = new URLSearchParams(location.hash.slice(1)).get('servicio');
+  if (Object.hasOwn(servicios, servicio)) form.elements.motivo.value = servicios[servicio];
   if (location.hash === '#gotera') form.elements.motivo.value = 'Gotera o filtración';
   const sintomas = {
     'junto-bajante': ['Limpieza de canalones', 'El canalón rebosa junto a la bajante.'],
